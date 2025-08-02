@@ -1,9 +1,9 @@
 import React from 'react'
-import TodoList from './components/TodoList'
+import Meals from './components/Meals'
 const App = () => {
   return (
     <>
-    <TodoList/>
+    <Meals />
     </>
   )
 }
