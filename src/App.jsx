@@ -1,9 +1,9 @@
 import React from 'react'
-import Counter from './components/Counter'
+import TodoList from './components/TodoList'
 const App = () => {
   return (
     <>
-    <Counter />
+    <TodoList/>
     </>
   )
 }

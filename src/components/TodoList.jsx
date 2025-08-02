@@ -1,44 +1,45 @@
-import React, { useState } from 'react'
+import React from 'react'
+import { useState } from 'react'
 import '../style.css'
-const TodoList = () => {
-    const [list, setList] = useState ([])
-    const [input , setInput] = useState ('')
-    const handleChange = (e) =>{
-        setInput(e.target.value);
 
-    }
+const TodoList = () => {
+    const [taskList, setTaskList] = useState ([])
+    const [input , setInput] = useState ('')
     const handleSubmit = ()=>{
-        setList([...list, input])
+        if (input.trim()=== '') return
+        const newTask = {
+            text: input.trim(),
+            id: Date.now()
+        };
+        setTaskList ( [...taskList, newTask])
+        setInput('')
+    };
+    const handleRemove = (idToRemove)=>{
+        setTaskList((taskList) => taskList.filter((task) => task.id != idToRemove) )
+
     }
     return (
-
     <div className="container">
+        <input
+        name='task'
+        value={input}
+        placeholder='Enter new task to add'
+        onChange={(e)=> setInput(e.target.value)}
+        className='input' />
+        <button onClick={handleSubmit}
+         className='button'>Add task</button>
+         <ul className='todos-list'>
+            {
+                taskList.map ((task)=>(
+                    <li className='todo' key={task.id}> {task.text}
+                    <button className='close' onClick={() => handleRemove(task.id)}>x</button>
+                    </li>
+                ))
+            }
 
-      <div className='input'>
-      <input 
-      name='name'
-      placeholder='add task'
-      value={input}
-      onChange={handleChange}/>
-      </div>
-
-     
-        <button className='button'  
-        type='submit'
-        onClick={handleSubmit}>Add task</button>
-      
-
-    
-        <ul className='todo-list'>
-            {list.map((item, index) => (
-                <li className='todo'key={index}>{item}</li>
-            ))}
-
-
-        </ul>
-      
-
+         </ul>
     </div>
+
   )
 }
 
